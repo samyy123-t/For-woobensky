@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Love for Woobensky</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    padding: 24px; font-family: Georgia, 'Times New Roman', serif;
+    color: #542c3b;
+    background: radial-gradient(circle at top, #fff2f5, #f7dce5 55%, #eac2d1);
+  }
+  .card {
+    width: min(100%, 460px); padding: 38px 26px; text-align: center;
+    background: rgba(255,255,255,.82); border: 1px solid #fff;
+    border-radius: 28px; box-shadow: 0 18px 55px rgba(111,45,70,.16);
+  }
+  .heart { font-size: 34px; color: #c45c7d; }
+  h1 { font-size: clamp(2rem, 8vw, 2.8rem); margin: 12px 0 8px; }
+  .subtitle { font-family: Arial, sans-serif; color: #936477; line-height: 1.6; }
+  button {
+    margin-top: 24px; border: 0; border-radius: 999px; padding: 15px 24px;
+    background: #b94f73; color: white; font-size: 1rem; font-weight: 700;
+    cursor: pointer; box-shadow: 0 8px 18px rgba(185,79,115,.24);
+  }
+  button:hover { background: #9f3e60; transform: translateY(-1px); }
+  button:focus-visible { outline: 3px solid #6f2c48; outline-offset: 4px; }
+  #message {
+    min-height: 112px; display: grid; place-items: center; margin-top: 24px;
+    padding: 20px; border-radius: 18px; background: #fff4f7;
+    font-size: 1.22rem; line-height: 1.55;
+  }
+  .signature { margin-top: 22px; font: 0.85rem Arial, sans-serif; color: #a07887; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="heart">♡</div>
+    <h1>For Woobensky</h1>
+    <p class="subtitle">A little reminder of how special you are.<br>Tap the button whenever you need a lovely thought.</p>
+    <button id="loveButton" type="button">Say something lovely</button>
+    <div id="message" aria-live="polite">A sweet message is waiting for you, Woobensky.</div>
+    <div class="signature">Made with love ♡</div>
+  </main>
+<script>
+const messages = [
+  "Woobensky, you make ordinary days feel a little more special.",
+  "I hope you never forget how appreciated and important you are.",
+  "Woobensky, your kindness and the way you understand me mean so much.",
+  "You have a way of making me feel heard, valued, and cared for.",
+  "I’m proud of you, and I’ll always be cheering you on.",
+  "Woobensky, thank you for being someone I can open my heart to.",
+  "You deserve happiness, peace, success, and all the good things life can bring.",
+  "Even on a difficult day, remember that you matter more than you know.",
+  "I love the little things that make you who you are.",
+  "Woobensky, getting to know you has brought something beautiful into my life."
+];
+let previous = -1;
+document.getElementById("loveButton").addEventListener("click", () => {
+  let next;
+  do { next = Math.floor(Math.random() * messages.length); } while (messages.length > 1 && next === previous);
+  previous = next;
+  document.getElementById("message").textContent = messages[next];
+});
+</script>
+</body>
+</html>
